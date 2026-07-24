@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>quiz-app</title>
+  </head>
+  <body class="h-screen flex flex-col gap-2 items-center justify-center bg-violet-700">
+    <main
+      class="flex flex-col items-center p-1/2 bg-white w-100 h-90 rounded-[10px] gap-10"
+    >
+      <div>
+        <h1 class="font-bold text-center">Quiz Configuration</h1>
+        <h2 class="text-center">Select Category</h2>
+      </div>
+      <div class="flex justify-between gap-10">
+        <button class="outline-1 bg-violet-200 text-violet-600" id="Programming">Programming</button>
+        <button class="outline-1 hover:bg-violet-200" id="Mathematics">Mathematics</button>
+      </div>
+      <div class="flex flex-col gap-5">
+        <h3 class=" text-center">No. Question</h3>
+        <div class="flex gap-5">
+          <div class="w-5 h-5 border-2 flex items-center justify-center" id="Question5">5</div>
+          <div class="w-5 h-5 border-2 flex items-center justify-center" id="Question10">10</div>
+          <div class="w-5 h-5 border-2 flex items-center justify-center" id="Question15">15</div>
+          <div class="w-5 h-5 border-2 flex items-center justify-center" id="Question20">20</div>
+          <div class="w-5 h-5 border-2 flex items-center justify-center" id="Question25">25</div>
+        </div>
+      </div>
+      <button class=" bg-violet-700 w-50 h-10 hover:bg-violet-900" id="Start">Start quiz</button>
+    </main>
+<div class="flex p-1/2 bg-white w-100 h-90 rounded-[10px] gap-10 "
+>
+<div class="flex justify-between  items-center h-10 w-full shadow-[0_4px_6px_-4px_rgba(0,0,0,0.2)] p-4">
+
+  <h1 >Quiz Application</h1> <div class="bg-red-600 w-15 h-8 rounded-[8px]"><i class="fa-solid fa-stopwatch text-white"></i> <span id="countdown"> </span></div>
+
+</div>
+
+
+</div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
