@@ -8,13 +8,25 @@ const question15 = document.querySelector("#Question15");
 const question20 = document.querySelector("#Question20");
 const question25 = document.querySelector("#Question25");
 const startQuiz = document.querySelector("#Start");
-const timer = document.querySelector("#countdown")
-let category = "programEl";
+const timer = document.querySelector("#countdown");
+const configPage = document.querySelector("#configpage");
+const quizPage = document.querySelector("#quizpage");
+const questionEl = document.querySelector("#Question");
+const progress = document.querySelector("#progress");
+const resultPage = document.querySelector("#resultPage");
+const scoreEl = document.querySelector("#score");
+const totalQuestionsEl = document.querySelector("#totalQuestions");
+const tryAgain = document.querySelector("#tryAgain");
+let score = 0;
+let quizQuestions = [];
+let currentQuestion = 0;
+const option1 = document.querySelector("#option1");
+const option2 = document.querySelector("#option2");
+const option3 = document.querySelector("#option3");
+const option4 = document.querySelector("#option4");
+let category = "programming";
 let questionNumbers = 10;
-let countDown =15;
-
-
-
+let countDown = 15;
 timer.innerText = countDown;
 
 const interval = setInterval(() => {
@@ -26,13 +38,8 @@ const interval = setInterval(() => {
   }
 }, 1000);
 
-
-
-
-
-
 programEl.addEventListener("click", () => {
-  category = programEl;
+  category = "programming";
   programEl.classList.add("bg-violet-200");
   programEl.classList.add("text-violet-600");
   mathematicsEl.classList.remove("bg-violet-200");
@@ -40,9 +47,9 @@ programEl.addEventListener("click", () => {
 });
 
 mathematicsEl.addEventListener("click", () => {
-  category = mathematicsEl;
-  programEl.classList.remove("bg-violet-200");
-  programEl.classList.remove("text-violet-600");
+  category = "mathematics";
+  programEl.classList.remove("bg-violet-100");
+  programEl.classList.remove("text-violet-700");
   mathematicsEl.classList.add("bg-violet-200");
   mathematicsEl.classList.add("text-violet-600");
 });
@@ -52,13 +59,124 @@ const buttons = [question5, question10, question15, question20, question25];
 
 buttons.forEach((btn) => {
   btn.addEventListener("click", () => {
+    questionNumbers = Number(btn.innerText);
+    console.log(questionNumbers);
     buttons.forEach((b) => {
       b.classList.remove("bg-violet-200", "text-violet-600");
     });
 
     btn.classList.add("bg-violet-200", "text-violet-600");
+
   });
 });
+
+function showQuestion() {
+  const question = quizQuestions[currentQuestion];
+
+  answered = false;
+  nextBtn.disabled = true;
+
+  questionEl.innerText = question.question;
+
+  progress.innerText = `${currentQuestion + 1} of ${quizQuestions.length} Questions`;
+
+  options.forEach((btn, index) => {
+    btn.innerHTML = question.options[index];
+
+    btn.className =
+      "border border-violet-300 rounded-lg text-left px-5 py-4 hover:bg-violet-100 transition";
+
+    btn.disabled = false;
+
+    btn.onclick = () => checkAnswer(index);
+  });
+}
+startQuiz.addEventListener("click", () => {
+  configPage.classList.add("hidden");
+  quizPage.classList.remove("hidden");
+
+  const selectedCategory = questions.find((item) => item.category === category);
+
+  console.log(category);
+  console.log(questionNumbers);
+  console.log(selectedCategory);
+
+  quizQuestions = selectedCategory.questions.slice(0, questionNumbers);
+
+  console.log(quizQuestions);
+
+  currentQuestion = 0;
+  showQuestion();
+});
+const nextBtn = document.querySelector("#nextBtn");
+nextBtn.addEventListener("click", () => {
+  if (!answered) return;
+
+  currentQuestion++;
+
+  if (currentQuestion < quizQuestions.length) {
+    showQuestion();
+  } else {
+    quizPage.classList.add("hidden");
+    resultPage.classList.remove("hidden");
+
+    scoreEl.innerText = score;
+    totalQuestionsEl.innerText = quizQuestions.length;
+  }
+});
+tryAgain.addEventListener("click", () => {
+  location.reload();
+  if (selectedOption === question.correctAnswer) {
+    score++;
+  }
+});
+let answered = false;
+
+answered = false;
+nextBtn.disabled = true;
+
+const options = [option1, option2, option3, option4];
+function checkAnswer(index) {
+  if (answered) return;
+
+  answered = true;
+  nextBtn.disabled = false;
+
+  const question = quizQuestions[currentQuestion];
+
+  options.forEach((btn) => (btn.disabled = true));
+
+  if (index === question.correctAnswer) {
+    score++;
+
+    options[index].classList.add(
+      "bg-green-100",
+      "border-green-500",
+      "text-green-700",
+    );
+
+    options[index].innerHTML +=
+      ' <i class="fa-solid fa-circle-check float-right"></i>';
+  } else {
+    options[index].classList.add(
+      "bg-red-100",
+      "border-red-500",
+      "text-red-700",
+    );
+
+    options[index].innerHTML +=
+      ' <i class="fa-solid fa-circle-xmark float-right"></i>';
+
+    options[question.correctAnswer].classList.add(
+      "bg-green-100",
+      "border-green-500",
+      "text-green-700",
+    );
+
+    options[question.correctAnswer].innerHTML +=
+      ' <i class="fa-solid fa-circle-check float-right"></i>';
+  }
+}
 
 const questions = [
   {
